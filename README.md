@@ -41,3 +41,83 @@ Open http://localhost:3000. Use `npm run dev` to restart automatically when file
 | GET | /api/stats | Request count |
 
 Unknown API paths return a 404 JSON response. Other unknown paths return a 404 text response.
+
+
+## Testing evidence
+
+Captured with `curl --include` on port 51283. The commands below use that port.
+
+```text
+$ curl --include http://localhost:51283/api/courses
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 212
+ETag: W/"d4-7wpPUTPr6WjGh54GniNz4U136PU"
+Date: Sun, 20 Dec 2026 18:48:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+[{"id":"WEB101","title":"Foundations of HTTP & HTML","credits":6},{"id":"JS202","title":"Asynchronous JavaScript & ES Modules","credits":6},{"id":"SRV303","title":"Backend Architecture with Node.js","credits":9}]
+
+$ curl --include -X POST http://localhost:51283/api/subscribe
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 19
+ETag: W/"13-oWAPIqDXuocNexKhPYW9ayyk98c"
+Date: Sun, 20 Dec 2026 18:48:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"subscribed":true}
+
+$ curl --include http://localhost:51283/api/admin
+HTTP/1.1 403 Forbidden
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 21
+ETag: W/"15-TLNzmZqKxaTuFdX/dVWWPBu44/c"
+Date: Sun, 20 Dec 2026 18:48:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Forbidden"}
+
+$ curl --include http://localhost:51283/old-page
+HTTP/1.1 302 Found
+X-Powered-By: Express
+Location: /hello
+Vary: Accept
+Content-Type: text/plain; charset=utf-8
+Content-Length: 28
+Date: Sun, 20 Dec 2026 18:48:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+Found. Redirecting to /hello
+
+$ curl --include http://localhost:51283/api/missing
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 21
+ETag: W/"15-bm7tJgu8FHlq5QU+Y6gDxOGPfRc"
+Date: Sun, 20 Dec 2026 18:48:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Not found"}
+
+$ curl --include http://localhost:51283/missing
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: text/plain; charset=utf-8
+Content-Length: 20
+ETag: W/"14-uqvetqrE8oeY4r2Xn8/CTahXnYE"
+Date: Sun, 20 Dec 2026 18:48:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+404 - Page not found
+```
