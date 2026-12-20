@@ -151,3 +151,11 @@ The installed packages can be recreated from the lockfile and would add many gen
 ### 6. Same origin
 
 Opening the HTML file directly gives it a file URL, so the root-relative API paths no longer resolve to the running server. Browsers also apply the same-origin policy to requests between origins. Serving the page and API from the same address makes the relative requests resolve correctly.
+
+## Self-study notes
+
+The [Node process documentation](https://nodejs.org/api/process.html) describes `process.version` and `process.uptime()`. The status route uses them for the running Node version and elapsed seconds.
+
+The [Express 5 documentation](https://expressjs.com/en/5x/api/) describes response methods and static file serving. I used `res.type("text/plain")` for robots.txt and `express.static` for the page assets.
+
+The [JSON.stringify documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) explains its indentation argument. The browser uses two spaces to make JSON responses readable.
