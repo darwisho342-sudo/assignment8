@@ -131,3 +131,7 @@ The logger runs first so every arrival gets a timestamp, method and URL in the c
 ### 1. Route order
 
 I moved the fallback before the route handlers in a temporary copy and requested `/hello` and `/api/courses`. Both returned 404 even though the routes existed. The fallback sent a response before Express reached the matching handlers, so I restored it to the end.
+
+### 2. Middleware
+
+I removed `next()` from the logger in a temporary copy and opened the page in headless Edge. The browser produced an empty document, and curl timed out without receiving a response. The server printed a log line for each request, but the handlers never ran because the logger neither responded nor passed control onward.
