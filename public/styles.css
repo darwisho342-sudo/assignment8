@@ -69,3 +69,7 @@ pre {
   min-height: 120px;
   font-size: 0.9rem;
 }
+button:focus-visible {
+  outline: 3px solid #0f172a;
+  outline-offset: 3px;
+}
