@@ -135,3 +135,11 @@ I moved the fallback before the route handlers in a temporary copy and requested
 ### 2. Middleware
 
 I removed `next()` from the logger in a temporary copy and opened the page in headless Edge. The browser produced an empty document, and curl timed out without receiving a response. The server printed a log line for each request, but the handlers never ran because the logger neither responded nor passed control onward.
+
+### 3. Status codes
+
+The subscribe route uses 201 to indicate the simulated subscription was created. A missing page gets 404 so clients can tell that the requested resource was not found. Returning 200 would describe the request as successful even when the page is absent.
+
+### 4. Configuration
+
+The environment variable lets the host choose a port without editing the code. The fallback makes local development convenient when no port is supplied.
