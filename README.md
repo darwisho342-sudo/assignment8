@@ -143,3 +143,11 @@ The subscribe route uses 201 to indicate the simulated subscription was created.
 ### 4. Configuration
 
 The environment variable lets the host choose a port without editing the code. The fallback makes local development convenient when no port is supplied.
+
+### 5. Dependencies
+
+The installed packages can be recreated from the lockfile and would add many generated files to Git. After cloning, a teammate runs `npm ci` in the project directory and then `npm start`.
+
+### 6. Same origin
+
+Opening the HTML file directly gives it a file URL, so the root-relative API paths no longer resolve to the running server. Browsers also apply the same-origin policy to requests between origins. Serving the page and API from the same address makes the relative requests resolve correctly.
