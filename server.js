@@ -48,7 +48,7 @@ app.use(express.static(publicDir));
 // --- Routes ---
 
 app.get('/hello', (req, res) => {
-  res.type('text/plain').send("Hello from Ada's server");
+  res.type('text/plain').send("Hello from Omar's server");
 });
 
 app.get('/robots.txt', (req, res) => {
