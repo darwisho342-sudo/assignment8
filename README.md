@@ -121,3 +121,7 @@ Keep-Alive: timeout=5
 
 404 - Page not found
 ```
+
+## Middleware and counting
+
+The logger runs first so every arrival gets a timestamp, method and URL in the console. The counter runs next, before static files and routes, so it includes page requests, assets, redirects, errors and the stats request itself. Both call `next()` to pass control onward. The count resets when the process restarts.
