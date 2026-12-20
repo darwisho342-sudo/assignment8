@@ -159,3 +159,7 @@ The [Node process documentation](https://nodejs.org/api/process.html) describes 
 The [Express 5 documentation](https://expressjs.com/en/5x/api/) describes response methods and static file serving. I used `res.type("text/plain")` for robots.txt and `express.static` for the page assets.
 
 The [JSON.stringify documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) explains its indentation argument. The browser uses two spaces to make JSON responses readable.
+
+## Challenges faced
+
+The stylesheet and browser script were originally in nested folders, so their URLs did not match their locations. Moving them into `public/` fixed the paths. I also checked that the server could serve the page when started from another working directory.
