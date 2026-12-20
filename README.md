@@ -125,3 +125,9 @@ Keep-Alive: timeout=5
 ## Middleware and counting
 
 The logger runs first so every arrival gets a timestamp, method and URL in the console. The counter runs next, before static files and routes, so it includes page requests, assets, redirects, errors and the stats request itself. Both call `next()` to pass control onward. The count resets when the process restarts.
+
+## Reasoning questions
+
+### 1. Route order
+
+I moved the fallback before the route handlers in a temporary copy and requested `/hello` and `/api/courses`. Both returned 404 even though the routes existed. The fallback sent a response before Express reached the matching handlers, so I restored it to the end.
